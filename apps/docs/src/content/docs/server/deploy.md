@@ -74,6 +74,8 @@ If you make Ignis available to external networks it is highly recommended that y
 
 The compose file above only accepts requests for `localhost`, so that other websites cannot reach Ignis through your browser. To open Ignis by another address, such as your LAN IP or a domain, add it to [`ALLOWED_HOSTS`](/docs/security/hardening/#allowed-hosts).
 
+To keep Ignis reachable only from the same machine, for example with host networking behind a reverse proxy, set [`HOST`](/docs/server/environment/) to a loopback address such as `::1` or `127.0.0.1`. The container healthcheck follows `HOST` and, when `ALLOWED_HOSTS` is set, sends the first allowed host name.
+
 ## Configuration
 
 The compose file above is a basic setup. For the full set of environment variables, see [Environment variables](/docs/server/environment/).

@@ -71,4 +71,8 @@ EXPOSE 8080
 VOLUME /vaults
 VOLUME /app/obsidian-app
 
+# Probe the address HOST binds. First start downloads Obsidian, so allow a long start period.
+HEALTHCHECK --interval=30s --timeout=5s --start-period=180s --retries=3 \
+  CMD ["node", "/app/apps/ignis-server/scripts/healthcheck.js"]
+
 ENTRYPOINT ["/app/apps/ignis-server/scripts/entrypoint.sh"]
