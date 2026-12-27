@@ -66,8 +66,6 @@ volumes:
 
 Save it as `docker-compose.yml`, then run `docker compose up -d` and open `http://localhost:8080`. The first start pulls Obsidian from its official source, so give it a minute or two. With no vaults yet, Ignis opens the vault manager to create your first one.
 
-`PORT` is the listen port (`8080` by default). `HOST` is the listen address; leave it unset to keep the default of all interfaces, or set it to `::1` or `127.0.0.1` to bind loopback only. See [Environment variables](https://ignis.thiefling.com/docs/server/environment/).
-
 > [!IMPORTANT]
 > Before exposing Ignis to other machines, put authentication in front of it and serve it over HTTPS. It has no built-in auth, so anyone who reaches an open instance can read and write the whole vault, and outside a secure context (HTTPS, or `localhost`) the browser disables features Ignis needs. See [Remote access](https://ignis.thiefling.com/docs/security/remote-access/) and [Authentication](https://ignis.thiefling.com/docs/security/authentication/).
 
