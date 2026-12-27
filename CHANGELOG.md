@@ -7,7 +7,6 @@ All notable changes to this project will be documented in this file.
 ### Added
 
 - `HOST` environment variable: address the server listens on. Unset keeps the default of all interfaces. IPv6 literals such as `::1` are accepted.
-- Docker healthcheck that follows `HOST` and sends a Host header from `ALLOWED_HOSTS`.
 
 ## [0.9.2] - Katla (2026-12-24)
 

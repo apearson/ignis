@@ -11,12 +11,6 @@ const serverEntry = path.join(
   path.dirname(fileURLToPath(import.meta.url)),
   "index.js",
 );
-const healthcheck = path.join(
-  path.dirname(fileURLToPath(import.meta.url)),
-  "..",
-  "scripts",
-  "healthcheck.js",
-);
 
 let child;
 let tempRoot;
@@ -87,18 +81,8 @@ function waitForLog(proc, pattern, timeoutMs = 10000) {
   });
 }
 
-function runHealthcheck(env) {
-  return new Promise((resolve) => {
-    const proc = spawn(process.execPath, [healthcheck], {
-      env: { ...process.env, ...env },
-      stdio: "ignore",
-    });
-    proc.on("exit", (code) => resolve(code));
-  });
-}
-
 describe("HOST bind", () => {
-  it("listens on [::1] and the healthcheck passes with ALLOWED_HOSTS", async () => {
+  it("listens on [::1] and logs a bracketed IPv6 URL", async () => {
     tempRoot = fs.mkdtempSync(path.join(os.tmpdir(), "ignis-host-"));
     const vaultRoot = path.join(tempRoot, "vaults");
     const dataRoot = path.join(tempRoot, "data");
@@ -132,14 +116,6 @@ describe("HOST bind", () => {
     ).toBe(200);
 
     await expect(get(`http://127.0.0.1:${port}/api/version`)).rejects.toThrow();
-
-    expect(
-      await runHealthcheck({
-        HOST: "::1",
-        PORT: String(port),
-        ALLOWED_HOSTS: "notes.example.com",
-      }),
-    ).toBe(0);
   });
 
   it("keeps the default listen on all interfaces when HOST is unset", async () => {
@@ -173,11 +149,5 @@ describe("HOST bind", () => {
 
     expect(log).toContain(`http://localhost:${port}`);
     expect(await get(`http://127.0.0.1:${port}/api/version`)).toBe(200);
-    expect(
-      await runHealthcheck({
-        HOST: "",
-        PORT: String(port),
-      }),
-    ).toBe(0);
   });
 });

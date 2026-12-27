@@ -42,89 +42,9 @@ function listenUrl(host, port) {
   return `http://${hostForUrl(host)}:${port}`;
 }
 
-// Address a local client (healthcheck, logs) should connect to for this bind.
-function probeHost(bindHost) {
-  const host = normalizeHost(bindHost);
-
-  if (!host) {
-    return "127.0.0.1";
-  }
-
-  if (host === "0.0.0.0") {
-    return "127.0.0.1";
-  }
-
-  if (host === "::") {
-    return "::1";
-  }
-
-  return host;
-}
-
-function firstAllowedHost(allowedHosts) {
-  if (typeof allowedHosts !== "string") {
-    return null;
-  }
-
-  for (const entry of allowedHosts.split(",")) {
-    const trimmed = entry.trim();
-
-    if (trimmed) {
-      return trimmed;
-    }
-  }
-
-  return null;
-}
-
-function formatHostHeader(value) {
-  if (typeof value !== "string") {
-    return null;
-  }
-
-  const trimmed = value.trim();
-
-  if (!trimmed) {
-    return null;
-  }
-
-  const bare = normalizeHost(trimmed);
-
-  if (bare && isIpv6Literal(bare) && !trimmed.startsWith("[")) {
-    return `[${bare}]`;
-  }
-
-  return trimmed;
-}
-
-function healthcheckHostHeader({ allowedHosts, probeAddress, port }) {
-  const allowed = formatHostHeader(firstAllowedHost(allowedHosts));
-
-  if (allowed) {
-    return allowed;
-  }
-
-  return `${hostForUrl(probeAddress)}:${port}`;
-}
-
-function healthcheckTargets(bindHost) {
-  const host = normalizeHost(bindHost);
-
-  if (!host) {
-    return ["127.0.0.1", "::1"];
-  }
-
-  return [probeHost(host)];
-}
-
 module.exports = {
   normalizeHost,
   isIpv6Literal,
   hostForUrl,
   listenUrl,
-  probeHost,
-  firstAllowedHost,
-  formatHostHeader,
-  healthcheckHostHeader,
-  healthcheckTargets,
 };
