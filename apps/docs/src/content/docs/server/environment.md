@@ -10,7 +10,7 @@ Configure the server through environment variables, set in the `environment:` bl
 | Variable | Default | Description |
 | --- | --- | --- |
 | `PORT` | `8080` | Port the server listens on. |
-| `HOST` | unset | Address the server listens on. Unset keeps the default of all interfaces. Set `::1` or `127.0.0.1` to bind loopback only, for example with host networking behind a reverse proxy. IPv6 literals such as `::1` and `::` are accepted, with or without brackets. |
+| `HOST` | unset | Address the server listens on. Unset keeps the default of all interfaces. Set `::1` or `127.0.0.1` to bind loopback only. |
 | `VAULT_ROOT` | `/vaults` | Directory holding your vaults, one sub-folder per vault. |
 | `DATA_ROOT` | `/app/data` | Directory for Ignis state: server plugin config, sync state, and tokens. |
 
