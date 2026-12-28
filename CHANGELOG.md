@@ -2,6 +2,12 @@
 
 All notable changes to this project will be documented in this file.
 
+## [Unreleased]
+
+### Added
+
+- `HOST` environment variable: address the server listens on. Unset keeps the default of all interfaces.
+
 ## [0.9.2] - Katla (2026-12-24)
 
 ### Added

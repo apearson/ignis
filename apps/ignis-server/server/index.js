@@ -2,6 +2,7 @@ const express = require("express");
 const path = require("path");
 const compression = require("compression");
 const config = require("./config");
+const { listenUrl } = require("./listen-address");
 const settings = require("./settings");
 const { bodyLimits } = require("./body-limits");
 const { createHostGuard } = require("./host-guard");
@@ -176,8 +177,18 @@ function warnChildProcessEnabled() {
   );
 }
 
-const server = app.listen(config.port, async () => {
-  console.log(`[ignis] Server running on http://localhost:${config.port}`);
+function listen(callback) {
+  if (config.host) {
+    return app.listen(config.port, config.host, callback);
+  }
+
+  return app.listen(config.port, callback);
+}
+
+const server = listen(async () => {
+  console.log(
+    `[ignis] Server running on ${listenUrl(config.host, config.port)}`,
+  );
   console.log(`[ignis] Vault root: ${config.vaultRoot}`);
   console.log(`[ignis] Vaults: ${Object.keys(config.vaults).join(", ")}`);
 

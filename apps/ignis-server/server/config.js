@@ -1,6 +1,7 @@
 const path = require("path");
 const fs = require("fs");
 const { toVaultRel, checkEnvName } = require("@ignis/server-core");
+const { normalizeHost } = require("./listen-address");
 
 const REPO_ROOT = path.join(__dirname, "..", "..", "..");
 
@@ -158,6 +159,8 @@ const childProcessEnabled = isChildProcessEnabled();
 
 module.exports = {
   port: process.env.PORT || 8080,
+  // Unset keeps Node's default listen on all interfaces.
+  host: normalizeHost(process.env.HOST),
   vaultRoot,
   dataRoot,
   get vaults() {

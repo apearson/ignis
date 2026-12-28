@@ -37,6 +37,7 @@ function loadConfig() {
   process.env.DATA_ROOT = dataRoot;
   delete process.env.AUTO_CREATE_DEFAULT;
   delete require.cache[CONFIG_ID];
+  delete require.cache[require.resolve("./listen-address.js")];
   return require("./config.js");
 }
 
@@ -136,6 +137,28 @@ describe("getVaultPathOrRescan", () => {
     expect(config.getVaultPathOrRescan("realvault", 30_000)).toBe(
       path.join(root, "realvault"),
     );
+  });
+});
+
+describe("HOST", () => {
+  afterEach(() => {
+    delete process.env.HOST;
+  });
+
+  it("is unset when HOST is missing or blank", () => {
+    delete process.env.HOST;
+    expect(loadConfig().host).toBe(null);
+
+    process.env.HOST = "  ";
+    expect(loadConfig().host).toBe(null);
+  });
+
+  it("reads an IPv6 literal with or without brackets", () => {
+    process.env.HOST = "::1";
+    expect(loadConfig().host).toBe("::1");
+
+    process.env.HOST = "[::1]";
+    expect(loadConfig().host).toBe("::1");
   });
 });
 
